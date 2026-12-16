@@ -345,17 +345,6 @@
   </div>
 </section>
 
-<section class="result" id="nq">
-  <div class="s-head"><img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/686fa31ba6a747bf3f090057_seek_and_find-logo-p-500.png" alt="Seek &amp; Find Financial"></div>
-  <div class="stage">
-    <div class="rcard">
-      <h2>Thank you, <span id="nqName">friend</span>.</h2>
-      <p>Based on your answers, a call with Dan may not be the best next step for you right now.</p>
-      <p>In the meantime, our blog covers retirement income, taxes, insurance and more, written for people planning their next chapter.</p>
-      <a class="btn btn-dark" id="blogLink" href="https://www.seekandfindfinancial.com/blog">Read the blog <span class="arr" aria-hidden="true">→</span></a>
-    </div>
-  </div>
-</section>
 
 <div class="s-disclose" id="disclosures">
   <!-- PLACEHOLDERS: replace bracketed text with Dan's final RIA disclosure and insurance agency details. -->
@@ -370,11 +359,6 @@
 const CONFIG = {
   // GoHighLevel inbound webhook (Automation > Workflow > Inbound Webhook trigger). Empty = test mode (logs to console).
   WEBHOOK_URL: "",
-  BLOG_URL: "https://www.seekandfindfinancial.com/blog",
-  // true  = route to the not-qualified page as soon as a rule fails (no contact info collected)
-  // false = everyone finishes; lead lands in GHL tagged not-qualified, then sees the not-qualified page
-  DISQUALIFY_EARLY: false,
-  MIN_AGE: 50,
   AUTO_ADVANCE: true, // single-choice answers move on automatically
 };
 /* ================================================== */
@@ -394,17 +378,9 @@ form.querySelectorAll('.opt').forEach(o=>o.insertAdjacentHTML('beforeend','<span
 const params=new URLSearchParams(location.search), tracking={};
 ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','wbraid','gbraid'].forEach(k=>{ if(params.get(k)) tracking[k]=params.get(k); });
 
-// ----- Qualification -----
-// Indiana ZIPs 460xx-479xx, Illinois ZIPs 600xx-629xx
+// Indiana ZIPs 460xx-479xx, Illinois ZIPs 600xx-629xx (sent to GHL as `state`)
 const zip3=z=>parseInt(String(z).slice(0,3),10);
 const stateOf=z=>{const p=zip3(z); return p>=460&&p<=479?'IN':p>=600&&p<=629?'IL':'Other';};
-function disqualifiers(){
-  const r=[];
-  if (answers.zip && stateOf(answers.zip)==='Other') r.push('zip_outside_in_il');
-  if (answers.age && Number(answers.age)<CONFIG.MIN_AGE) r.push('age_under_'+CONFIG.MIN_AGE);
-  if (answers.savings==='Under $250K') r.push('savings_under_250k');
-  return r;
-}
 const conds={ notRetired:()=>answers.retire_when!=='Already retired' };
 const applies=q=>!q.dataset.if||conds[q.dataset.if]();
 const visibleQs=()=>qs.filter(applies);
@@ -478,7 +454,6 @@ function validate(q){
 function goNext(){
   const q=qs[idx];
   if(!isAnswered(q)||!validate(q)) return;
-  if(CONFIG.DISQUALIFY_EARLY && disqualifiers().length){ finish(false); return; }
   if(q.dataset.type==='contact'){ submit(); return; }
   let n=idx+1; while(n<qs.length && !applies(qs[n])) n++;
   history.push(idx); show(n);
@@ -489,24 +464,21 @@ show(0);
 
 async function submit(){
   if(!conds.notRetired()) delete answers.income;
-  const dq=disqualifiers(), qualified=dq.length===0;
   const payload={ ...answers, help:(answers.help||[]).join(', '), state:answers.zip?stateOf(answers.zip):'',
-    qualified, disqualify_reasons:dq.join(', '),
-    tags:['retirement-funnel', qualified?'funnel-qualified':'funnel-not-qualified'],
+    tags:['retirement-funnel'],
     consent_text:document.querySelector('.consent').textContent.trim(), consent_timestamp:new Date().toISOString(),
     page_url:location.href, ...tracking };
   nextBtn.disabled=true; nextBtn.textContent='Sending…';
   if(CONFIG.WEBHOOK_URL){ try{ await fetch(CONFIG.WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)}); }catch(err){ console.error('Lead submit failed',err); } }
   else console.log('[test mode] lead payload', JSON.stringify(payload));
-  window.dataLayer && window.dataLayer.push({event: qualified?'lead_qualified':'lead_not_qualified'});
-  if(qualified && window.fbq) window.fbq('track','Lead');
-  finish(qualified);
+  window.dataLayer && window.dataLayer.push({event:'lead_submitted'});
+  if(window.fbq) window.fbq('track','Lead');
+  finish();
 }
-function finish(qualified){
+function finish(){
   body.classList.add('in-survey','done');
-  const name=answers.first_name||'';
-  if(qualified){ document.getElementById('tyName').textContent=name||'there'; document.getElementById('thanks').classList.add('show'); }
-  else { document.getElementById('nqName').textContent=name||'for your time'; if(!name) document.getElementById('nqName').previousSibling.textContent='Thank you '; document.getElementById('blogLink').href=CONFIG.BLOG_URL; document.getElementById('nq').classList.add('show'); }
+  document.getElementById('tyName').textContent=answers.first_name||'there';
+  document.getElementById('thanks').classList.add('show');
   window.scrollTo({top:0});
 }
 </script>
