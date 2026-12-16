@@ -50,96 +50,9 @@
   .btn .arr{transition:transform .2s}
   .btn:hover .arr{transform:translateX(3px)}
 
-  /* ---------- Landing: nav ---------- */
-  .nav{position:absolute;top:20px;left:0;right:0;z-index:5}
-  .nav .pill{display:flex;align-items:center;justify-content:space-between;background:rgba(253,253,250,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:12px;padding:12px 14px 12px 22px;box-shadow:0 6px 30px -12px rgba(0,0,0,.35)}
-  .nav img{height:34px;width:auto}
-  .nav-r{display:flex;align-items:center;gap:22px}
-  .nav-r a.ph{font-size:14.5px;text-decoration:none;color:var(--ink)}
-  .nav .btn{padding:12px 18px;font-size:14.5px}
-  @media (max-width:600px){.nav-r a.ph{display:none}.nav img{height:28px}}
-
-  /* ---------- Landing: hero ---------- */
-  .hero{position:relative;background:var(--forest);color:#f3f1ea;overflow:hidden;padding:150px 0 0}
-  .hero::before{content:"";position:absolute;inset:0;background:
-      radial-gradient(1200px 500px at 85% 10%, rgba(148,174,115,.20), transparent 60%),
-      radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 1.5px) 0 0/22px 22px;pointer-events:none}
-  .hero-grid{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:end}
-  .hero-copy{padding-bottom:96px}
-  .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:#c9d6b6;margin-bottom:26px}
-  .eyebrow::before{content:"";width:28px;height:1px;background:#c9d6b6}
-  .hero h1{font-family:var(--display);font-weight:300;font-size:clamp(44px,6.2vw,82px);line-height:1.02;letter-spacing:-.01em;margin:0 0 26px;color:#fbfaf5}
-  .hero .sub{font-size:clamp(17px,1.6vw,19.5px);max-width:540px;margin:0 0 34px;color:#dcdfd3}
-  .checks{display:flex;flex-wrap:wrap;gap:10px 24px;margin:26px 0 0;padding:0;list-style:none;font-size:14.5px;color:#cfd5c4}
-  .checks li{display:flex;align-items:center;gap:8px}
-  .checks svg{flex:0 0 auto}
-  .hero-photo{position:relative;align-self:end;border-radius:18px 18px 0 0;overflow:hidden;aspect-ratio:4/5;max-height:600px;background:#d9dad5}
-  .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
-  .hero-photo figcaption{position:absolute;left:16px;right:16px;bottom:16px;background:rgba(253,253,250,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:var(--ink);border-radius:10px;padding:14px 16px;font-size:14.5px;line-height:1.35}
-  .hero-photo figcaption strong{display:block;font-family:var(--display);font-weight:500;font-size:19px}
-  @media (max-width:900px){
-    .hero{padding-top:124px}
-    .hero-grid{grid-template-columns:1fr;gap:8px}
-    .hero-copy{padding-bottom:44px}
-    .hero-photo{max-width:420px;width:100%;aspect-ratio:1/1;border-radius:16px 16px 0 0}
-  }
-  /* Optional: full-bleed lifestyle photo hero (set CONFIG.HERO_PHOTO) */
-  .hero.has-photo{background-size:cover;background-position:center}
-  .hero.has-photo::before{background:linear-gradient(90deg, rgba(20,26,16,.82) 0%, rgba(20,26,16,.55) 45%, rgba(20,26,16,.05) 80%)}
-  .hero.has-photo .hero-grid{grid-template-columns:1fr}
-  .hero.has-photo .hero-photo{display:none}
-  .hero.has-photo .hero-copy{padding-bottom:120px;max-width:640px}
-
-  /* ---------- Landing: sections ---------- */
-  section.block{padding:120px 0}
-  @media (max-width:700px){section.block{padding:80px 0}}
-  h2.big{font-family:var(--display);font-weight:300;color:var(--ink);font-size:clamp(34px,4.2vw,52px);line-height:1.08;letter-spacing:-.005em;margin:0 0 44px;max-width:720px}
-
-  .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-  .tile{background:var(--mint);border-radius:12px;padding:30px 28px 32px;min-height:250px;display:flex;flex-direction:column;justify-content:flex-start}
-  .tile .ic{width:72px;height:72px;color:var(--forest)}
-  .tile h3{font-family:var(--display);font-weight:500;font-size:24px;line-height:1.15;color:var(--ink);margin:28px 0 8px}
-  .tile p{margin:0;font-size:15.5px;color:var(--text)}
-  @media (max-width:860px){.tiles{grid-template-columns:1fr}.tile{min-height:0}}
-
-  .how{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
-  .how h2.big{margin-bottom:30px}
-  .steps-list{list-style:none;margin:0;padding:0}
-  .steps-list li{display:grid;grid-template-columns:96px 1fr;gap:24px;position:relative;padding-bottom:40px}
-  .steps-list li:last-child{padding-bottom:0}
-  .steps-list li:not(:last-child)::after{content:"";position:absolute;left:47px;top:62px;bottom:10px;width:1px;background:#a9ab9f}
-  .num{font-family:var(--display);font-weight:300;font-size:64px;line-height:.9;color:transparent;-webkit-text-stroke:1.2px #6d7268;letter-spacing:.02em}
-  .steps-list h3{font-family:var(--display);font-weight:500;font-size:25px;color:var(--ink);margin:2px 0 6px}
-  .steps-list p{margin:0;font-size:15.5px}
-  @media (max-width:860px){.how{grid-template-columns:1fr;gap:44px}.steps-list li{grid-template-columns:72px 1fr;gap:16px}.num{font-size:48px}.steps-list li:not(:last-child)::after{left:34px;top:50px}}
-
-  .meet{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:center;background:#fff;border-radius:16px;padding:40px}
-  .meet img{border-radius:12px;aspect-ratio:1/1;object-fit:cover;object-position:center 15%;width:100%}
-  .meet h2.big{margin-bottom:18px}
-  .meet p{margin:0 0 16px;max-width:560px}
-  @media (max-width:860px){.meet{grid-template-columns:1fr;gap:28px;padding:22px}.meet img{max-width:360px}}
-
-  .cta-band{background:var(--forest);color:#f3f1ea;position:relative;overflow:hidden;padding:110px 0}
-  .cta-band::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 1px 1px, rgba(255,255,255,.06) 1px, transparent 1.5px) 0 0/22px 22px}
-  .cta-band .wrap{position:relative}
-  .cta-band h2{font-family:var(--display);font-weight:300;font-size:clamp(34px,4.2vw,52px);line-height:1.08;margin:0 0 8px;max-width:680px;color:#fbfaf5}
-  .cta-band p{color:#dcdfd3;margin:18px 0 30px}
-
-  footer.foot{padding:56px 0 40px;font-size:12.5px;line-height:1.65;color:var(--muted)}
-  .foot .card{background:#fff;border-radius:12px;padding:34px 36px}
-  .foot .card-top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:20px}
-  .foot img{height:34px;width:auto}
-  .foot .card p{margin:0 0 10px;max-width:980px}
-  .foot .bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:22px}
-  .foot .bottom nav{display:flex;gap:22px}
-  .foot a{text-decoration:none}
-  .foot a:hover{text-decoration:underline}
-  @media (max-width:600px){.foot .card{padding:24px 20px}}
-
   /* ======================= SURVEY ======================= */
   .survey,.result{display:none}
   body.in-survey{background:var(--paper)}
-  body.in-survey .landing{display:none}
   body.in-survey .survey{display:block}
   body.done .survey{display:none}
 
@@ -156,7 +69,8 @@
   .progress li.current .d{background:var(--forest);border-color:var(--forest);color:#fff;box-shadow:0 0 0 4px var(--mint)}
   @media (max-width:600px){.progress{justify-content:flex-start}.progress .d{width:24px;height:24px;font-size:11px}.progress li + li::before{width:7px;margin:0 2px}}
 
-  .stage{max-width:880px;margin:0 auto;padding:34px 22px 150px}
+  .stage{max-width:880px;margin:0 auto;padding:34px 22px 40px}
+  body.in-survey:not(.done){padding-bottom:120px}
   .q{display:none}
   .q.active{display:block;animation:in .35s ease}
   @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
@@ -237,136 +151,17 @@
 
   .s-disclose{max-width:880px;margin:0 auto;padding:0 22px 40px;font-size:11.5px;line-height:1.6;color:#9a9d95;text-align:center}
   .s-disclose p{margin:0 0 8px}
-  body:not(.in-survey) .s-disclose{display:none}
-
+  
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
-<body>
-
-<!-- ======================================================= -->
-<!--                        LANDING                          -->
-<!-- ======================================================= -->
-<div class="landing">
-  <header class="nav">
-    <div class="wrap">
-      <div class="pill">
-        <a href="https://www.seekandfindfinancial.com/" aria-label="Seek &amp; Find Financial home"><img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/686fa31ba6a747bf3f090057_seek_and_find-logo-p-500.png" alt="Seek &amp; Find Financial"></a>
-        <div class="nav-r">
-          <a class="ph" href="tel:+12193169839">219-316-9839</a>
-          <button class="btn btn-dark js-start" type="button">Get started</button>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <section class="hero" id="hero">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <div class="eyebrow">For people within 10 years of retirement</div>
-        <h1>Is your retirement plan ready to start paying you?</h1>
-        <p class="sub">Answer a few quick questions and our team will call you to set up a conversation with Dan. Takes about two minutes.</p>
-        <button class="btn btn-mint js-start" type="button">Get started <span class="arr" aria-hidden="true">→</span></button>
-        <ul class="checks">
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d6b6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>About 2 minutes</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d6b6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Serving Indiana &amp; Illinois</li>
-          <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d6b6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>A conversation first</li>
-        </ul>
-      </div>
-      <figure class="hero-photo" style="margin:0">
-        <img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/6aeb949dffd438015a8cd19e_nx-team-Daniel-Delaney.webp" alt="Dan Delaney, founder of Seek &amp; Find Financial">
-        <figcaption><strong>Dan Delaney</strong>Founder, Seek &amp; Find Financial</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="block">
-    <div class="wrap">
-      <h2 class="big">Retirement has a lot of moving parts. Your plan shouldn't be scattered.</h2>
-      <div class="tiles">
-        <div class="tile">
-          <svg class="ic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="36" cy="36" r="26"/><path d="M36 10v26l18 14"/><path d="M36 36L14 48"/><circle cx="36" cy="36" r="3" fill="currentColor"/></svg>
-          <div><h3>One plan, not scattered accounts</h3><p>Your investments, income and coverage looked at together.</p></div>
-        </div>
-        <div class="tile">
-          <svg class="ic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="22" cy="26" r="9"/><circle cx="50" cy="26" r="9"/><path d="M6 58c0-9 7-16 16-16s16 7 16 16"/><path d="M34 58c0-9 7-16 16-16s16 7 16 16"/><path d="M30 34l12 0"/></svg>
-          <div><h3>Works with your CPA</h3><p>We coordinate with your CPA and attorney.</p></div>
-        </div>
-        <!-- REVIEW: Dan to confirm the "no cost for the first call" claim before launch. -->
-        <div class="tile">
-          <svg class="ic" viewBox="0 0 72 72" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16h36a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H26l-12 10V46h-4a6 6 0 0 1-6-6V22a6 6 0 0 1 6-6z"/><path d="M56 28h4a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-2v8l-10-8H36"/><path d="M16 28h24M16 35h16"/></svg>
-          <div><h3>A conversation first</h3><p>There is no cost for the first call.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:0">
-    <div class="wrap how">
-      <div>
-        <h2 class="big">Three steps to a conversation with Dan.</h2>
-        <button class="btn btn-dark js-start" type="button">Get started <span class="arr" aria-hidden="true">→</span></button>
-      </div>
-      <ol class="steps-list">
-        <li><span class="num">01</span><div><h3>Answer a few questions</h3><p>Your timeline, what you'd like help with, and what's already in place. About two minutes.</p></div></li>
-        <li><span class="num">02</span><div><h3>We give you a call</h3><p>Someone from our team calls from 219-316-9839 to find a time that works for you.</p></div></li>
-        <li><span class="num">03</span><div><h3>Talk it through with Dan</h3><p>One conversation about how your savings, income and coverage fit together, and what to do next.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="block" style="padding-top:0">
-    <div class="wrap">
-      <div class="meet">
-        <img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/6aeb949dffd438015a8cd19e_nx-team-Daniel-Delaney.webp" alt="Dan Delaney" loading="lazy">
-        <div>
-          <h2 class="big">Your conversation is with Dan.</h2>
-          <!-- REVIEW: Confirm Dan's bio line with him. -->
-          <p>Dan Delaney founded Seek &amp; Find Financial to give people one plan that ties their investments, income, taxes and coverage together, instead of a drawer full of separate accounts.</p>
-          <p>If you're within ten years of retirement, the first step is simply a conversation about where you are and where you want to be.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <h2>Your plan should be ready before your last day of work.</h2>
-      <ul class="checks" style="margin:22px 0 0">
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d6b6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>About 2 minutes</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d6b6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>Works with your CPA</li>
-        <li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#c9d6b6" stroke-width="2.4" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg>A conversation first</li>
-      </ul>
-      <p>Start with what matters to you. We'll take it from there.</p>
-      <button class="btn btn-mint js-start" type="button">Get started <span class="arr" aria-hidden="true">→</span></button>
-    </div>
-  </section>
-
-  <footer class="foot">
-    <div class="wrap">
-      <div class="card">
-        <div class="card-top">
-          <img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/686fa31ba6a747bf3f090057_seek_and_find-logo-p-500.png" alt="Seek &amp; Find Financial">
-          <a href="tel:+12193169839">219-316-9839</a>
-        </div>
-        <!-- PLACEHOLDERS: replace bracketed text with Dan's final RIA disclosure and insurance agency details. -->
-        <p class="js-ria">[RIA DISCLOSURE: Advisory services are offered through [RIA name], a registered investment adviser. Registration does not imply a certain level of skill or training. Insert full ADV-compliant disclosure from compliance.]</p>
-        <p class="js-ins">Insurance products are offered through [agency name], [license info], and may involve commissions separate from advisory fees.</p>
-        <p>This page is for informational purposes only and is not an offer or solicitation to buy or sell any security or insurance product.</p>
-      </div>
-      <div class="bottom">
-        <span>© <span class="js-yr"></span> Seek &amp; Find Financial</span>
-        <nav><a href="https://www.seekandfindfinancial.com/privacy-policy">Privacy Policy</a><a href="https://www.seekandfindfinancial.com/">seekandfindfinancial.com</a></nav>
-      </div>
-    </div>
-  </footer>
-</div>
+<body class="in-survey">
 
 <!-- ======================================================= -->
 <!--                         SURVEY                          -->
 <!-- ======================================================= -->
 <div class="survey" aria-live="polite">
-  <div class="s-head"><img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/686fa31ba6a747bf3f090057_seek_and_find-logo-p-500.png" alt="Seek &amp; Find Financial"></div>
+  <div class="s-head"><a href="https://www.seekandfindfinancial.com/" aria-label="Seek &amp; Find Financial home"><img src="https://cdn.prod.website-files.com/686f7fe6a545005c9dba4204/686fa31ba6a747bf3f090057_seek_and_find-logo-p-500.png" alt="Seek &amp; Find Financial"></a></div>
   <ol class="progress" id="progress" aria-label="Progress"></ol>
 
   <form class="stage" id="form" novalidate>
@@ -563,7 +358,10 @@
 </section>
 
 <div class="s-disclose" id="disclosures">
-  <p class="js-ria"></p><p class="js-ins"></p>
+  <!-- PLACEHOLDERS: replace bracketed text with Dan's final RIA disclosure and insurance agency details. -->
+  <p>[RIA DISCLOSURE: Advisory services are offered through [RIA name], a registered investment adviser. Registration does not imply a certain level of skill or training. Insert full ADV-compliant disclosure from compliance.]</p>
+  <p>Insurance products are offered through [agency name], [license info], and may involve commissions separate from advisory fees.</p>
+  <p>This page is for informational purposes only and is not an offer or solicitation to buy or sell any security or insurance product.</p>
   <p>© <span class="js-yr"></span> Seek &amp; Find Financial</p>
 </div>
 
@@ -573,8 +371,6 @@ const CONFIG = {
   // GoHighLevel inbound webhook (Automation > Workflow > Inbound Webhook trigger). Empty = test mode (logs to console).
   WEBHOOK_URL: "",
   BLOG_URL: "https://www.seekandfindfinancial.com/blog",
-  // Optional full-bleed lifestyle photo for the hero (licensed image URL). Empty = deep-green hero with Dan's photo.
-  HERO_PHOTO: "",
   // true  = route to the not-qualified page as soon as a rule fails (no contact info collected)
   // false = everyone finishes; lead lands in GHL tagged not-qualified, then sees the not-qualified page
   DISQUALIFY_EARLY: false,
@@ -584,11 +380,6 @@ const CONFIG = {
 /* ================================================== */
 
 document.querySelectorAll('.js-yr').forEach(e=>e.textContent=new Date().getFullYear());
-// mirror footer disclosures into the survey screens
-const ria = document.querySelector('.foot .js-ria').textContent, ins = document.querySelector('.foot .js-ins').textContent;
-document.querySelector('.s-disclose .js-ria').textContent = ria;
-document.querySelector('.s-disclose .js-ins').textContent = ins;
-if (CONFIG.HERO_PHOTO){ const h=document.getElementById('hero'); h.classList.add('has-photo'); h.style.backgroundImage=`url("${CONFIG.HERO_PHOTO}")`; }
 
 const body=document.body, form=document.getElementById('form');
 const qs=[...form.querySelectorAll('.q')];
@@ -694,7 +485,7 @@ function goNext(){
 }
 nextBtn.addEventListener('click',goNext);
 backBtn.addEventListener('click',()=>{ if(history.length) show(history.pop()); });
-document.querySelectorAll('.js-start').forEach(b=>b.addEventListener('click',()=>{ body.classList.add('in-survey'); show(0); }));
+show(0);
 
 async function submit(){
   if(!conds.notRetired()) delete answers.income;
